@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -12,15 +12,115 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+@keyframes fadeInDownSlight {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-label {
+  animation: fadeInDownSlight 0.6s ease-out 0.2s both;
+}
+
+.hero-title,
+.hero-description,
+.hero-buttons {
+  font-family: "Inter", "IBM Plex Sans", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+.hero-title {
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.hero-description {
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.hero-buttons {
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+.hero-buttons {
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at top, rgba(14, 165, 233, 0.18), transparent 20%),
+    linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.theme-light body {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 45%, #ffffff 100%);
+}
+
+.theme-light .text-white {
+  color: #0f172a;
+}
+
+.theme-light .text-slate-100,
+.theme-light .text-slate-200,
+.theme-light .text-slate-300 {
+  color: #334155;
+}
+
+.theme-light .text-cyan-100,
+.theme-light .text-cyan-200 {
+  color: #155e75;
+}
+
+.theme-light .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
+.theme-light .bg-slate-950\/60,
+.theme-light .bg-slate-950\/70 {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+.theme-light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.03em;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #f8fafc;
 }
