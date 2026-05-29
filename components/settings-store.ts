@@ -34,6 +34,6 @@ export function saveSettings(settings: AppSettings) {
 export function applyCurrency(value: string, currency: string) {
   const trimmed = value.trim();
   if (!trimmed) return trimmed;
-  if (/^[a-zA-Z₹$€£]/.test(trimmed)) return trimmed;
+  if (/^[a-zA-Z$]/.test(trimmed)) return trimmed;
   return `${currency} ${trimmed}`;
 }

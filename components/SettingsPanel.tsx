@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { defaultSettings, loadSettings, saveSettings } from "./settings-store";
 import type { AppSettings } from "./settings-store";
 
-const currencies = ["Rs.", "$", "€", "£", "₹"];
+const currencies = ["Rs.", "$", "EUR", "GBP", "INR"];
 const cycles = ["Monthly", "Yearly", "Quarterly", "One-time"];
 
 export default function SettingsPanel() {
