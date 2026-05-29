@@ -1,9 +1,16 @@
 import { SiteShell } from "../../components/site-shell";
+import { PageBody, PageHeader } from "../../components/page-sections";
 
 export default function ContactPage() {
   return (
     <SiteShell>
-      <section className="mx-auto grid w-full max-w-7xl gap-6 px-6 py-14 lg:grid-cols-[1fr_0.9fr] lg:px-10">
+      <PageHeader
+        eyebrow="Contact"
+        title="Talk to the SaaSence AI team"
+        description="Send a message for support, project review questions, feature feedback, or demo assistance."
+      />
+      <PageBody>
+      <section className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
         <div className="rounded-[28px] border border-white/10 bg-slate-950/70 p-8">
           <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">Contact</p>
           <h1 className="mt-4 text-4xl font-bold text-white">Send Message</h1>
@@ -30,6 +37,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      </PageBody>
     </SiteShell>
   );
 }

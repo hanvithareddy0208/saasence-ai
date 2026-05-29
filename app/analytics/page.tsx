@@ -1,6 +1,7 @@
+import { Breadcrumbs, PageBody, PageHeader, StatCard } from "../../components/page-sections";
 import { SiteShell } from "../../components/site-shell";
 
-const summary = [["Monthly Spend", "Rs. 2,840"], ["Yearly Spend", "Rs. 34,080"], ["Savings", "Rs. 1,200"]];
+const summary = [["Monthly Spend", "Rs. 2,840", "-12% vs last month"], ["Yearly Spend", "Rs. 34,080", "Projected"], ["Savings", "Rs. 1,200", "AI detected"]];
 
 function Chart({ title }: { title: string }) {
   return (
@@ -18,23 +19,22 @@ function Chart({ title }: { title: string }) {
 export default function AnalyticsPage() {
   return (
     <SiteShell>
-      <section className="mx-auto w-full max-w-7xl px-6 py-10 lg:px-10">
-        <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">Analytics</p>
-        <h1 className="mt-3 text-4xl font-bold text-white">Spending Summary</h1>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {summary.map(([label, value]) => (
-            <div key={label} className="rounded-[24px] border border-white/10 bg-slate-950/70 p-5">
-              <p className="text-sm text-slate-200">{label}</p>
-              <p className="mt-3 text-3xl font-bold text-white">{value}</p>
-            </div>
-          ))}
+      <PageHeader
+        eyebrow="Analytics"
+        title="Spending Summary"
+        description="Visualize monthly expenses, category distribution, and subscription trends."
+      />
+      <PageBody>
+        <Breadcrumbs items={[{ label: "Dashboard", href: "/dashboard" }, { label: "Analytics" }]} />
+        <div className="grid gap-4 md:grid-cols-3">
+          {summary.map(([label, value, helper]) => <StatCard key={label} label={label} value={value} helper={helper} />)}
         </div>
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <Chart title="Monthly Expenses" />
           <Chart title="Category Distribution" />
           <Chart title="Subscription Trends" />
         </div>
-      </section>
+      </PageBody>
     </SiteShell>
   );
 }

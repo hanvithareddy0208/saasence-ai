@@ -1,92 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617;
-  --foreground: #f8fafc;
+  --background: #07100f;
+  --foreground: #f8faf5;
+  --muted: #b9c6bd;
+  --panel: rgba(248, 250, 245, 0.07);
+  --panel-strong: rgba(248, 250, 245, 0.12);
+  --line: rgba(248, 250, 245, 0.12);
+  --brand: #78ffd6;
+  --brand-strong: #25d0a2;
+  --accent: #ffb84d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-space-grotesk);
 }
 
 * {
   box-sizing: border-box;
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Hero animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInDownSlight {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-label {
-  animation: fadeInDownSlight 0.6s ease-out 0.2s both;
-}
-
-.hero-title,
-.hero-description,
-.hero-buttons {
-  font-family: "Inter", "IBM Plex Sans", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
-}
-
-.hero-title {
-  animation: fadeInUp 0.8s ease-out 0.4s both;
-}
-
-.hero-description {
-  animation: fadeInUp 0.8s ease-out 0.6s both;
-}
-
-.hero-buttons {
-  animation: fadeInUp 0.8s ease-out 0.8s both;
-}
-
-.hero-buttons {
-  animation: fadeInUp 0.8s ease-out 0.8s both;
-}
-
 body {
   background:
-    radial-gradient(circle at top, rgba(14, 165, 233, 0.18), transparent 20%),
-    linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+    radial-gradient(circle at 12% 4%, rgba(120, 255, 214, 0.2), transparent 24%),
+    radial-gradient(circle at 88% 8%, rgba(255, 184, 77, 0.13), transparent 22%),
+    linear-gradient(145deg, #07100f 0%, #0e1a18 48%, #141712 100%);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-manrope), "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.page-enter {
+  animation: page-enter 420ms ease both;
+}
+
+main section,
+main [class*="rounded-lg"] {
+  animation: soft-rise 460ms ease both;
+}
+
+main [class*="rounded-lg"]:hover {
+  transform: translateY(-2px);
+}
+
 .theme-light body {
-  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 45%, #ffffff 100%);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(37, 208, 162, 0.14), transparent 25%),
+    radial-gradient(circle at 86% 4%, rgba(56, 189, 248, 0.12), transparent 24%),
+    linear-gradient(145deg, #f7faf9 0%, #edf5f2 48%, #fbfefd 100%);
+  --foreground: #111814;
+  --muted: #465850;
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-strong: rgba(255, 255, 255, 0.96);
+  --line: rgba(22, 53, 43, 0.12);
 }
 
 .theme-light .text-white {
-  color: #0f172a;
+  color: #111814;
 }
 
 .theme-light .text-slate-100,
@@ -100,27 +115,86 @@ body {
   color: #155e75;
 }
 
-.theme-light .bg-white\/5 {
-  background-color: rgba(255, 255, 255, 0.86);
+.theme-light [class*="text-[#cdd8d0]"],
+.theme-light [class*="text-[#dce8df]"],
+.theme-light [class*="text-[#f8faf5]"],
+.theme-light [class*="text-[#d7fff2]"],
+.theme-light [class*="text-[#b9c6bd]"],
+.theme-light [class*="text-[#aebbb3]"],
+.theme-light [class*="text-[#94a59c]"],
+.theme-light [class*="text-[#ffcf8a]"] {
+  color: #465850;
 }
 
+.theme-light [class*="text-[#78ffd6]"] {
+  color: #08765b;
+}
+
+.theme-light [class*="bg-[#07100f]"],
+.theme-light [class*="bg-[#091310]"] {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.theme-light [class*="bg-white/[0.06]"],
+.theme-light [class*="bg-white/[0.08]"] {
+  background-color: rgba(255, 255, 255, 0.84);
+}
+
+.theme-light [class*="bg-[#78ffd6]/10"],
+.theme-light [class*="bg-[#78ffd6]/15"] {
+  background-color: rgba(8, 118, 91, 0.1);
+}
+
+.theme-light .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+.theme-light .bg-slate-950\/40,
 .theme-light .bg-slate-950\/60,
 .theme-light .bg-slate-950\/70 {
   background-color: rgba(255, 255, 255, 0.94);
 }
 
 .theme-light .border-white\/10 {
-  border-color: rgba(15, 23, 42, 0.12);
+  border-color: rgba(22, 53, 43, 0.12);
+}
+
+.theme-light .border-white\/15,
+.theme-light .border-white\/20 {
+  border-color: rgba(22, 53, 43, 0.16);
+}
+
+.theme-light input,
+.theme-light select,
+.theme-light textarea {
+  color: #111814;
+}
+
+.theme-light input::placeholder,
+.theme-light textarea::placeholder {
+  color: #6a7b73;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  letter-spacing: -0.03em;
+  font-family: var(--font-space-grotesk), var(--font-manrope), "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
-  color: #f8fafc;
+  background: rgba(120, 255, 214, 0.36);
+  color: #07100f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
 }

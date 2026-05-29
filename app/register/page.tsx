@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { PageHeader } from "../../components/page-sections";
 import { SiteShell } from "../../components/site-shell";
 import { useAuth } from "../../components/AuthContext";
 
@@ -19,6 +20,11 @@ export default function RegisterPage() {
 
   return (
     <SiteShell>
+      <PageHeader
+        eyebrow="Register"
+        title="Create your SaaSence account"
+        description="Start tracking subscriptions, renewal reminders, spending analytics, and AI savings."
+      />
       <section className="mx-auto w-full max-w-xl px-6 py-14 lg:px-10">
         <div className="rounded-[28px] border border-white/10 bg-slate-950/70 p-8">
           <h1 className="text-3xl font-bold text-white">Create Account</h1>

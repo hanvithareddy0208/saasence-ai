@@ -1,4 +1,5 @@
 import { SiteShell } from "../../components/site-shell";
+import { CTASection, PageBody, PageHeader } from "../../components/page-sections";
 
 const plans = [
   ["Free", "Rs. 0/month", ["5 subscriptions", "Basic reminders"]],
@@ -9,10 +10,13 @@ const plans = [
 export default function PricingPage() {
   return (
     <SiteShell>
-      <section className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-10">
-        <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">Pricing</p>
-        <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">Simple Pricing For Everyone</h1>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <PageHeader
+        eyebrow="Pricing"
+        title="Simple Pricing For Everyone"
+        description="Pick a plan based on how many subscriptions, reports, and team controls you need."
+      />
+      <PageBody>
+        <div className="grid gap-5 md:grid-cols-3">
           {plans.map(([name, price, features]) => (
             <div key={name as string} className="rounded-[28px] border border-white/10 bg-white/5 p-6">
               <h2 className="text-2xl font-bold text-white">{name}</h2>
@@ -35,7 +39,8 @@ export default function PricingPage() {
             </div>
           ))}
         </div>
-      </section>
+      </PageBody>
+      <CTASection />
     </SiteShell>
   );
 }
